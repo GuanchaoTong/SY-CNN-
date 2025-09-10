@@ -3,7 +3,6 @@ import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, models, optimizers, applications
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
-from tensorflow.keras.callbacks import ReduceLROnPlateau
 from sklearn.metrics import accuracy_score, confusion_matrix
 import os
 
