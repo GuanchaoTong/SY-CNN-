@@ -88,6 +88,6 @@ train_backend('NB')
 train_backend('RF')
 train_backend('SVM')
 train_backend('xgb')
-sumup_results('Validation')
-sumup_results('Test')
+sumup_results('Test1')
+sumup_results('Test2')
 

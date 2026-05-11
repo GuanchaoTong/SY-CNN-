@@ -88,24 +88,25 @@ for cnt in [0, 0.5, 1, 2, 3, 4, 5]:
         return dataset
 
     train_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Train', batch_size=batch_size)
-    test_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Validation', batch_size=batch_size)
+    validation_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Validation', batch_size=batch_size)
+    test_dataset_1 = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test1', batch_size=batch_size)
 
     model = create_model(num_classes=num_classes)
 
-    history = train(model, train_dataset, test_dataset, num_epochs)
+    history = train(model, train_dataset, validation_dataset, num_epochs)
 
-    accuracy, TN, FP, FN, TP = evaluate(model, test_dataset)
+    accuracy, TN, FP, FN, TP = evaluate(model, test_dataset_1)
     print(f"Test Accuracy: {accuracy:.4f}, TP_rate:{TP/(TP+FN)}, TN_rate:{TN/(TN+FP)} TP: {TP}, TN: {TN}, FP: {FP}, FN: {FN}")
 
-    f = open(f'/home/tg1/results/VGG11_original_results_n={cnt}_Validation.txt', 'w')
+    f = open(f'/home/tg1/results/VGG11_original_results_n={cnt}_Test1.txt', 'w')
     f.write(f"{accuracy:.4f} {TP/(TP+FN)} {TN/(TN+FP)} {TP} {TN} {FP} {FN}")
     f.close()
 
-    test_dataset_2 = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test', batch_size=batch_size)
+    test_dataset_2 = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test2', batch_size=batch_size)
     accuracy_2, TN_2, FP_2, FN_2, TP_2 = evaluate(model, test_dataset_2)
     print(f"Test Accuracy: {accuracy_2:.4f}, TP_rate:{TP_2/(TP_2+FN_2)}, TN_rate:{TN_2/(TN_2+FP_2)} TP: {TP_2}, TN: {TN_2}, FP: {FP_2}, FN: {FN_2}")
 
-    f = open(f'/home/tg1/results/VGG11_original_results_n={cnt}_Test.txt', 'w')
+    f = open(f'/home/tg1/results/VGG11_original_results_n={cnt}_Test2.txt', 'w')
     f.write(f"{accuracy_2:.4f} {TP_2/(TP_2+FN_2)} {TN_2/(TN_2+FP_2)} {TP_2} {TN_2} {FP_2} {FN_2}")
     f.close()
 

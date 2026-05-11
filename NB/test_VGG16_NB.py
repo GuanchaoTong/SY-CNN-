@@ -62,7 +62,7 @@ for cnt in [0, 0.5, 1, 2, 3, 4, 5]:
         return dataset
 
     train_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Train', batch_size=batch_size)
-    test_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Validation', batch_size=batch_size)
+    test_dataset = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test1', batch_size=batch_size)
 
     h5_path = f'/home/tg1/models/VGG16_original_model_n={cnt}.h5'
     model = load_cnn_model(h5_path, num_classes)
@@ -80,14 +80,15 @@ for cnt in [0, 0.5, 1, 2, 3, 4, 5]:
 
     print(f"n = {cnt}:{accuracy:.4f} {TP / (TP + FN)} {TN / (TN + FP)} {TP} {TN} {FP} {FN}" )
 
-    f = open(f'/home/tg1/results/VGG16_NB_results_n={cnt}_Validation.txt', 'w')
+    f = open(f'/home/tg1/results/VGG16_NB_results_n={cnt}_Test1.txt', 'w')
     f.write(f"{accuracy:.4f} {TP/(TP+FN)} {TN/(TN+FP)} {TP} {TN} {FP} {FN}")
     f.close()
 
-    test_dataset_2 = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test', batch_size=batch_size)
-    accuracy_2, TN_2, FP_2, FN_2, TP_2 = evaluate_nb(nb_model, test_features, test_labels)
+    test_dataset_2 = load_dataset(f'/home/tg1/dataset/data(n={cnt})/Test2', batch_size=batch_size)
+    test_features_2, test_labels_2 = extract_features(model, test_dataset_2)
+    accuracy_2, TN_2, FP_2, FN_2, TP_2 = evaluate_nb(nb_model, test_features_2, test_labels_2)
 
-    f=open(f'/home/tg1/results/VGG16_NB_results_n={cnt}_Test.txt', 'w')
+    f=open(f'/home/tg1/results/VGG16_NB_results_n={cnt}_Test2.txt', 'w')
     f.write(f"{accuracy_2:.4f} {TP_2/(TP_2+FN_2)} {TN_2/(TN_2+FP_2)} {TP_2} {TN_2} {FP_2} {FN_2}")
     f.close()
 
