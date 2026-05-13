@@ -49,7 +49,7 @@ def sumup_results(test_name):
 
         with open(file, 'r') as f:
             content = f.read().strip()
-            accuracy,tpr,fpr,tn,fp,fn,tp = map(float, content.split(" "))
+            accuracy,tpr,tnr,tp,tn,fp,fn = map(float, content.split(" "))
             
             if n not in results_by_n:
                 results_by_n[n] = []
@@ -59,7 +59,7 @@ def sumup_results(test_name):
                 'model': model+'+'+backend,
                 'accuracy': accuracy,
                 'TPR': tpr,
-                'FPR': fpr,
+                'TNR': tnr,
                 'tn': tn,
                 'fp': fp,
                 'fn': fn,
@@ -68,7 +68,7 @@ def sumup_results(test_name):
     
     for n, results in results_by_n.items():
         df = pd.DataFrame(results)
-        df = df[['model', 'accuracy', 'TPR', 'FPR', 'tn', 'fp', 'fn', 'tp']]  
+        df = df[['model', 'accuracy', 'TPR', 'TNR', 'tp', 'tn', 'fp', 'fn']]  
         
         model_order = [
             'CNN+original', 'CNN+NB','CNN+xgb', 'CNN+RF', 'CNN+SVM', 
